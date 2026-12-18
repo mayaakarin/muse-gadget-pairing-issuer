@@ -2,7 +2,9 @@
 
 A set of user-made commands and an operating procedure that turns an ESP32 with BLE into a "pairing issuer": it pairs first wearing the identity of a device without BLE (a Linux machine, for example), then reads out the connection information and hands it over.
 
-On the Linux machine, no Bluetooth dongle is needed, and no Bluetooth driver or setup either. The issuer ESP32 does the pairing; the Linux machine only receives the connection-information set and places it.
+No Bluetooth dongle, Bluetooth drivers, or Bluetooth configuration are required on the Linux machine.
+
+The ESP32 pairing issuer handles the entire pairing process. The Linux machine only needs to receive the resulting connection credentials and store them in the appropriate location.
 
 The ESP32 side only receives a dummy ID, returns the connection information, and returns its state. Creating the dummy ID and shaping the retrieved information into the form the receiving device needs are an agreed procedure on the Muse side. The procedure is part of the set; the code alone does not make it work.
 
